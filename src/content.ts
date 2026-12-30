@@ -184,6 +184,22 @@ export const CONTENT: Record<Lang, Content> = {
         links: [{ label: "Caso de estudio", url: caso("es", "mareva") }],
       },
       {
+        id: "aptibus",
+        title: "Herramienta interna de Aptibus",
+        kind: "Cliente de Abstract Raven",
+        year: "2026",
+        summary:
+          "Segunda herramienta para un centro de formación, montada en días sobre la plantilla del estudio. Es la prueba de que lo aprendido en la primera se reaprovecha.",
+        points: [
+          "El impreso oficial de solicitud se rellena en el navegador a partir de la vida laboral, el mensaje del alumno y la nómina, esta última leída con IA.",
+          "Calendario y cronograma del curso con los festivos de Cataluña, en PDF y en Word.",
+          "Avisos como tiques: el equipo reporta un error o una idea desde cualquier pantalla y lo hablamos ahí mismo.",
+        ],
+        result: "Prototipo desplegado en diciembre de 2026.",
+        stack: ["Astro", "Cloudflare Workers", "D1", "Cloudflare Access", "pdf-lib", "Claude (API de Anthropic)"],
+        links: [],
+      },
+      {
         id: "tfg",
         title: "Servidor autoritativo de juegos sobre serverless con estado",
         kind: "Trabajo de fin de grado · Investigación",
@@ -302,7 +318,7 @@ export const CONTENT: Record<Lang, Content> = {
     stack: [
       { label: "Lenguajes", items: "TypeScript, JavaScript, C#, C++, Lua, SQL" },
       { label: "Web y backend", items: "Astro, React, Node.js, Cloudflare Workers, Durable Objects, D1, R2, PostgreSQL" },
-      { label: "IA aplicada", items: "Extracción de datos de documentos con Gemini (Vertex AI) y verificación cruzada" },
+      { label: "IA aplicada", items: "Extracción de datos de documentos con Gemini y Claude, y verificación cruzada" },
       { label: "Videojuegos", items: "Unity, Unreal Engine, LÖVE2D, redes con ENet" },
       { label: "Oficio", items: "Pruebas automáticas, despliegue continuo, Git, QA" },
     ],
@@ -408,6 +424,22 @@ export const CONTENT: Record<Lang, Content> = {
         result: "Primera fase lliurada. En revisió amb el client abans de publicar-se al seu domini.",
         stack: ["Astro", "Cloudflare Workers", "PostgreSQL (Neon)", "Cloudflare R2", "Cloudflare Images", "Gemini", "MapLibre", "Resend"],
         links: [{ label: "Cas d'estudi", url: caso("ca", "mareva") }],
+      },
+      {
+        id: "aptibus",
+        title: "Eina interna d'Aptibus",
+        kind: "Client d'Abstract Raven",
+        year: "2026",
+        summary:
+          "Segona eina per a un centre de formació, muntada en dies sobre la plantilla de l'estudi. És la prova que el que vaig aprendre amb la primera es reaprofita.",
+        points: [
+          "L'imprès oficial de sol·licitud s'emplena al navegador a partir de la vida laboral, el missatge de l'alumne i la nòmina, aquesta última llegida amb IA.",
+          "Calendari i cronograma del curs amb els festius de Catalunya, en PDF i en Word.",
+          "Avisos com a tiquets: l'equip reporta un error o una idea des de qualsevol pantalla i en parlem allà mateix.",
+        ],
+        result: "Prototip desplegat el desembre de 2026.",
+        stack: ["Astro", "Cloudflare Workers", "D1", "Cloudflare Access", "pdf-lib", "Claude (API d'Anthropic)"],
+        links: [],
       },
       {
         id: "tfg",
@@ -528,7 +560,7 @@ export const CONTENT: Record<Lang, Content> = {
     stack: [
       { label: "Llenguatges", items: "TypeScript, JavaScript, C#, C++, Lua, SQL" },
       { label: "Web i backend", items: "Astro, React, Node.js, Cloudflare Workers, Durable Objects, D1, R2, PostgreSQL" },
-      { label: "IA aplicada", items: "Extracció de dades de documents amb Gemini (Vertex AI) i verificació creuada" },
+      { label: "IA aplicada", items: "Extracció de dades de documents amb Gemini i Claude, i verificació creuada" },
       { label: "Videojocs", items: "Unity, Unreal Engine, LÖVE2D, xarxes amb ENet" },
       { label: "Ofici", items: "Proves automàtiques, desplegament continu, Git, QA" },
     ],
@@ -634,6 +666,22 @@ export const CONTENT: Record<Lang, Content> = {
         result: "First phase delivered. Under review with the client before going live on their domain.",
         stack: ["Astro", "Cloudflare Workers", "PostgreSQL (Neon)", "Cloudflare R2", "Cloudflare Images", "Gemini", "MapLibre", "Resend"],
         links: [{ label: "Case study", url: caso("en", "mareva") }],
+      },
+      {
+        id: "aptibus",
+        title: "Internal tool for Aptibus",
+        kind: "Abstract Raven client",
+        year: "2026",
+        summary:
+          "A second tool for a training centre, set up in days on the studio's template. It shows that what I learned on the first one carries over.",
+        points: [
+          "The official application form is filled in the browser from the employment record, the student's message and the payslip, the last one read with AI.",
+          "Course calendar and schedule with Catalonia's public holidays, as PDF and Word.",
+          "Feedback as tickets: the team reports a bug or an idea from any screen and we discuss it right there.",
+        ],
+        result: "Prototype deployed in December 2026.",
+        stack: ["Astro", "Cloudflare Workers", "D1", "Cloudflare Access", "pdf-lib", "Claude (Anthropic API)"],
+        links: [],
       },
       {
         id: "tfg",
@@ -752,9 +800,9 @@ export const CONTENT: Record<Lang, Content> = {
       { title: "Technology baccalaureate", org: "Institut Manuel Blancafort, La Garriga", dates: "2020 – 2022" },
     ],
     stack: [
-      { label: "Languages", items: "TypeScript, JavaScript, C#, C++, Lua, SQL" },
+      { label: "Programming", items: "TypeScript, JavaScript, C#, C++, Lua, SQL" },
       { label: "Web and backend", items: "Astro, React, Node.js, Cloudflare Workers, Durable Objects, D1, R2, PostgreSQL" },
-      { label: "Applied AI", items: "Document data extraction with Gemini (Vertex AI) and cross-checking" },
+      { label: "Applied AI", items: "Document data extraction with Gemini and Claude, plus cross-checking" },
       { label: "Games", items: "Unity, Unreal Engine, LÖVE2D, networking with ENet" },
       { label: "Craft", items: "Automated testing, continuous deployment, Git, QA" },
     ],

@@ -702,7 +702,7 @@ a:hover .arrow {
 
 @page {
   size: A4;
-  margin: 11mm 13mm;
+  margin: 10mm 13mm;
 }
 
 @media print {
@@ -720,7 +720,7 @@ a:hover .arrow {
   }
 
   html {
-    font-size: 8.15pt;
+    font-size: 7.95pt;
   }
 
   body {
@@ -814,8 +814,8 @@ a:hover .arrow {
 
   .block {
     display: block;
-    padding-block: 9px 0;
-    margin-top: 9px;
+    padding-block: 7px 0;
+    margin-top: 7px;
     border-top: 1px solid var(--rule);
   }
 
@@ -950,7 +950,7 @@ a:hover .arrow {
   .timeline > li {
     grid-template-columns: 34mm 1fr;
     gap: 10px;
-    padding-block: 6px;
+    padding-block: 4px;
     break-inside: avoid;
   }
 
@@ -996,7 +996,7 @@ a:hover .arrow {
   .stack > div {
     grid-template-columns: 34mm 1fr;
     gap: 10px;
-    padding-block: 3px;
+    padding-block: 2px;
     border-top: 0;
   }
 
