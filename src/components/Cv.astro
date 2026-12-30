@@ -19,6 +19,7 @@ const jsonLd = {
   "@type": "Person",
   name: SITE.name,
   url: SITE.url,
+  image: SITE.url + "/enric-guinovart.jpg",
   email: `mailto:${SITE.email}`,
   jobTitle: T.hero.role,
   address: { "@type": "PostalAddress", addressLocality: "La Garriga", addressRegion: "Barcelona", addressCountry: "ES" },
@@ -73,9 +74,14 @@ const jsonLd = {
 
     <main id="contenido">
       <section class="hero wrap">
-        <p class="eyebrow">{T.hero.role}</p>
-        <h1>Enric Guinovart</h1>
-        <p class="lead">{T.hero.lead}</p>
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">{T.hero.role}</p>
+            <h1>Enric Guinovart</h1>
+            <p class="lead">{T.hero.lead}</p>
+          </div>
+          <img class="portrait" src="/enric-guinovart.jpg" alt={T.ui.photoAlt} width="480" height="480" decoding="async" />
+        </div>
         <ul class="contact-row">
           <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
           <li><a href={SITE.github}>github.com/absravdev</a></li>

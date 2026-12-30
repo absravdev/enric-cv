@@ -233,6 +233,38 @@ a:hover .arrow {
   padding-bottom: clamp(48px, 7vw, 88px);
 }
 
+.hero-top {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.portrait {
+  flex: none;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+@media (min-width: 860px) {
+  .hero-top {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .portrait {
+    width: clamp(150px, 15vw, 190px);
+    height: auto;
+    aspect-ratio: 1;
+    margin-top: 6px;
+  }
+}
+
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
@@ -754,6 +786,19 @@ a:hover .arrow {
 
   .hero {
     padding: 0 0 10px;
+  }
+
+  .hero-top {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .portrait {
+    width: 23mm;
+    height: 23mm;
+    margin-top: 0;
+    box-shadow: none;
   }
 
   .eyebrow {

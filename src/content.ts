@@ -74,6 +74,7 @@ export interface Content {
     itch: string;
     footer: string;
     result: string;
+    photoAlt: string;
   };
   hero: { role: string; lead: string; location: string; availability: string; facts: { value: string; label: string }[] };
   projects: Project[];
@@ -112,6 +113,7 @@ export const CONTENT: Record<Lang, Content> = {
       itch: "Juegos en itch.io",
       footer: "Hecho con Astro sobre Cloudflare Workers.",
       result: "Resultado",
+      photoAlt: "Retrato de Enric Guinovart",
     },
     hero: {
       role: "Desarrollador full-stack con raíz en videojuegos",
@@ -142,7 +144,6 @@ export const CONTENT: Record<Lang, Content> = {
         result: "En sus primeros 64 días, 10 personas generaron con ella más de 700 documentos oficiales.",
         stack: ["TypeScript", "Cloudflare Workers", "PostgreSQL (Neon)", "Cloudflare R2", "Cloudflare Access", "pdf-lib", "Gemini (Vertex AI)"],
         links: [
-          { label: "Caso de estudio", url: caso("es", "study-fp") },
           { label: "GitHub · sfp-tool-showcase", url: `${GH}/sfp-tool-showcase` },
         ],
       },
@@ -357,6 +358,7 @@ export const CONTENT: Record<Lang, Content> = {
       itch: "Jocs a itch.io",
       footer: "Fet amb Astro sobre Cloudflare Workers.",
       result: "Resultat",
+      photoAlt: "Retrat d'Enric Guinovart",
     },
     hero: {
       role: "Desenvolupador full-stack amb arrel en videojocs",
@@ -387,7 +389,6 @@ export const CONTENT: Record<Lang, Content> = {
         result: "En els primers 64 dies, 10 persones hi van generar més de 700 documents oficials.",
         stack: ["TypeScript", "Cloudflare Workers", "PostgreSQL (Neon)", "Cloudflare R2", "Cloudflare Access", "pdf-lib", "Gemini (Vertex AI)"],
         links: [
-          { label: "Cas d'estudi", url: caso("ca", "study-fp") },
           { label: "GitHub · sfp-tool-showcase", url: `${GH}/sfp-tool-showcase` },
         ],
       },
@@ -602,6 +603,7 @@ export const CONTENT: Record<Lang, Content> = {
       itch: "Games on itch.io",
       footer: "Built with Astro on Cloudflare Workers.",
       result: "Outcome",
+      photoAlt: "Portrait of Enric Guinovart",
     },
     hero: {
       role: "Full-stack developer with a game development background",
@@ -632,7 +634,6 @@ export const CONTENT: Record<Lang, Content> = {
         result: "In its first 64 days, 10 people generated more than 700 official documents with it.",
         stack: ["TypeScript", "Cloudflare Workers", "PostgreSQL (Neon)", "Cloudflare R2", "Cloudflare Access", "pdf-lib", "Gemini (Vertex AI)"],
         links: [
-          { label: "Case study", url: caso("en", "study-fp") },
           { label: "GitHub · sfp-tool-showcase", url: `${GH}/sfp-tool-showcase` },
         ],
       },
