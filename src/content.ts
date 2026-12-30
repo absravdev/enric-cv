@@ -179,9 +179,12 @@ export const CONTENT: Record<Lang, Content> = {
           "Cada contacto recibe respuesta al instante en su idioma y queda asignado a su agente.",
           "Panel privado, instalable en el móvil, para inmuebles, fotos, contactos y equipo.",
         ],
-        result: "Primera fase entregada. En revisión con el cliente antes de publicarse en su dominio.",
+        result: "En línea en marevarealestate.com.",
         stack: ["Astro", "Cloudflare Workers", "PostgreSQL (Neon)", "Cloudflare R2", "Cloudflare Images", "Gemini", "MapLibre", "Resend"],
-        links: [{ label: "Caso de estudio", url: caso("es", "mareva") }],
+        links: [
+          { label: "marevarealestate.com", url: "https://marevarealestate.com/" },
+          { label: "Caso de estudio", url: caso("es", "mareva") },
+        ],
       },
       {
         id: "aptibus",
@@ -421,9 +424,12 @@ export const CONTENT: Record<Lang, Content> = {
           "Cada contacte rep resposta a l'instant en el seu idioma i queda assignat al seu agent.",
           "Tauler privat, instal·lable al mòbil, per a immobles, fotos, contactes i equip.",
         ],
-        result: "Primera fase lliurada. En revisió amb el client abans de publicar-se al seu domini.",
+        result: "En línia a marevarealestate.com.",
         stack: ["Astro", "Cloudflare Workers", "PostgreSQL (Neon)", "Cloudflare R2", "Cloudflare Images", "Gemini", "MapLibre", "Resend"],
-        links: [{ label: "Cas d'estudi", url: caso("ca", "mareva") }],
+        links: [
+          { label: "marevarealestate.com", url: "https://marevarealestate.com/" },
+          { label: "Cas d'estudi", url: caso("ca", "mareva") },
+        ],
       },
       {
         id: "aptibus",
@@ -663,9 +669,12 @@ export const CONTENT: Record<Lang, Content> = {
           "Every enquiry gets an instant reply in the visitor's language and is assigned to its agent.",
           "Private panel, installable on a phone, for listings, photos, leads and team.",
         ],
-        result: "First phase delivered. Under review with the client before going live on their domain.",
+        result: "Live at marevarealestate.com.",
         stack: ["Astro", "Cloudflare Workers", "PostgreSQL (Neon)", "Cloudflare R2", "Cloudflare Images", "Gemini", "MapLibre", "Resend"],
-        links: [{ label: "Case study", url: caso("en", "mareva") }],
+        links: [
+          { label: "marevarealestate.com", url: "https://marevarealestate.com/" },
+          { label: "Case study", url: caso("en", "mareva") },
+        ],
       },
       {
         id: "aptibus",
