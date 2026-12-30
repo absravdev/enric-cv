@@ -120,7 +120,7 @@ export const CONTENT: Record<Lang, Content> = {
       availability: "Disponible a media jornada, con flexibilidad para adaptarme al proyecto.",
       facts: [
         { value: "700+", label: "documentos oficiales generados con mi herramienta en sus primeros 64 días" },
-        { value: "~250K", label: "suscriptores tiene el creador cuya comunidad funciona sobre Flockery" },
+        { value: "310K", label: "suscriptores tiene el creador cuya comunidad funciona sobre Flockery" },
         { value: "950+", label: "pruebas automáticas protegen la herramienta de Study FP" },
         { value: "14", label: "idiomas, con traducción automática, en la web de Mareva Mallorca" },
       ],
@@ -365,7 +365,7 @@ export const CONTENT: Record<Lang, Content> = {
       availability: "Disponible a mitja jornada, amb flexibilitat per adaptar-me al projecte.",
       facts: [
         { value: "700+", label: "documents oficials generats amb la meva eina en els primers 64 dies" },
-        { value: "~250K", label: "subscriptors té el creador que fa funcionar la seva comunitat sobre Flockery" },
+        { value: "310K", label: "subscriptors té el creador que fa funcionar la seva comunitat sobre Flockery" },
         { value: "950+", label: "proves automàtiques protegeixen l'eina de Study FP" },
         { value: "14", label: "idiomes, amb traducció automàtica, a la web de Mareva Mallorca" },
       ],
@@ -610,7 +610,7 @@ export const CONTENT: Record<Lang, Content> = {
       availability: "Available part-time, and flexible depending on the project.",
       facts: [
         { value: "700+", label: "official documents generated with my tool in its first 64 days" },
-        { value: "~250K", label: "subscribers follow the creator whose community runs on Flockery" },
+        { value: "310K", label: "subscribers follow the creator whose community runs on Flockery" },
         { value: "950+", label: "automated tests protect the Study FP tool" },
         { value: "14", label: "languages, translated automatically, on the Mareva Mallorca website" },
       ],
