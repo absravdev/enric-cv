@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "enric-cv",
+  "compatibility_date": "2026-10-01",
+  "observability": {
+    "enabled": true
+  },
+  // `wrangler deploy` compila la web antes de publicar
+  "build": {
+    "command": "npm run build"
+  },
+  // web estática: no hay Worker, solo los archivos de `dist/`
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // el subdominio se crea solo en el primer despliegue (el DNS de abstractraven.com ya está en Cloudflare)
+  "routes": [{ "pattern": "enric.abstractraven.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

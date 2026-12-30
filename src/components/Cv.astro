@@ -1,0 +1,275 @@
+---
+import "@fontsource-variable/geist/index.css";
+import "@fontsource-variable/geist-mono/index.css";
+import "../styles/global.css";
+import ravenSvg from "../raven.svg?raw";
+import { CONTENT, LANGS, LANG_NAMES, PATHS, SITE, pdfPath, type Lang } from "../content";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const T = CONTENT[lang];
+const canonical = SITE.url + (PATHS[lang] === "/" ? "/" : PATHS[lang]);
+const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const raven = ravenSvg.replace("<svg ", '<svg aria-hidden="true" fill="currentColor" ');
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  url: SITE.url,
+  email: `mailto:${SITE.email}`,
+  jobTitle: T.hero.role,
+  address: { "@type": "PostalAddress", addressLocality: "La Garriga", addressRegion: "Barcelona", addressCountry: "ES" },
+  sameAs: [SITE.github, SITE.linkedin, SITE.studio, SITE.itch],
+  alumniOf: { "@type": "CollegeOrUniversity", name: "TecnoCampus (Universitat Pompeu Fabra)" },
+  knowsLanguage: ["ca", "es", "en"],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{T.meta.title}</title>
+    <meta name="description" content={T.meta.description} />
+    <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={SITE.url + (PATHS[l] === "/" ? "/" : PATHS[l])} />)}
+    <link rel="alternate" hreflang="x-default" href={SITE.url + "/"} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#09090b" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={T.meta.title} />
+    <meta property="og:description" content={T.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={SITE.url + "/og.png"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">{T.ui.skip}</a>
+
+    <header class="bar">
+      <div class="wrap bar-in">
+        <a class="mark" href={PATHS[lang]} aria-label={SITE.name}>
+          <span class="mark-raven" set:html={raven} />
+          <span>Enric Guinovart</span>
+        </a>
+        <nav class="langs" aria-label={T.ui.langLabel}>
+          {
+            LANGS.map((l) => (
+              <a href={PATHS[l]} hreflang={l} lang={l} aria-current={l === lang ? "page" : undefined} title={LANG_NAMES[l]}>
+                {l.toUpperCase()}
+              </a>
+            ))
+          }
+        </nav>
+        <a class="btn btn--small" href={pdfPath(lang)} download>{T.ui.pdf}</a>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="hero wrap">
+        <p class="eyebrow">{T.hero.role}</p>
+        <h1>Enric Guinovart</h1>
+        <p class="lead">{T.hero.lead}</p>
+        <ul class="contact-row">
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><a href={SITE.github}>github.com/absravdev</a></li>
+          <li><a href={SITE.linkedin}>LinkedIn</a></li>
+          <li><a href={SITE.studio}>abstractraven.com</a></li>
+          <li class="plain">{T.hero.location}</li>
+          <li class="print-only plain">{host(SITE.url)}</li>
+        </ul>
+        <p class="availability"><span class="dot" aria-hidden="true"></span>{T.hero.availability}</p>
+        <dl class="facts">
+          {
+            T.hero.facts.map((f) => (
+              <div>
+                <dt>{f.value}</dt>
+                <dd>{f.label}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section class="block wrap" aria-labelledby="h-proyectos">
+        <div class="block-head">
+          <h2 id="h-proyectos">{T.ui.projects}</h2>
+          <p>{T.ui.projectsLead}</p>
+        </div>
+        <div class="block-body projects">
+          {
+            T.projects.map((p, i) => (
+              <article class="project">
+                <header>
+                  <p class="meta">
+                    <span class="num">{String(i + 1).padStart(2, "0")}</span>
+                    <span>{p.kind}</span>
+                    <span>{p.year}</span>
+                  </p>
+                  <h3>{p.title}</h3>
+                </header>
+                <p class="summary">{p.summary}</p>
+                <ul class="points">
+                  {p.points.map((pt) => <li>{pt}</li>)}
+                </ul>
+                {p.result && (
+                  <p class="result">
+                    <span class="label">{T.ui.result}</span> {p.result}
+                  </p>
+                )}
+                <ul class="chips" aria-label="Stack">
+                  {p.stack.map((s) => <li>{s}</li>)}
+                </ul>
+                {p.links.length > 0 && (
+                  <ul class="links">
+                    {p.links.map((l) => (
+                      <li>
+                        <a href={l.url}>
+                          {l.label}
+                          <span class="arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <span class="print-only url">{host(l.url)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="block wrap" aria-labelledby="h-juegos">
+        <div class="block-head">
+          <h2 id="h-juegos">{T.ui.games}</h2>
+          <p>{T.ui.gamesLead}</p>
+        </div>
+        <div class="block-body">
+          <ul class="games">
+            {
+              T.games.map((g) => (
+                <li>
+                  <a href={g.url}>
+                    <span class="game-title">
+                      {g.title}
+                      <span class="arrow" aria-hidden="true">↗</span>
+                    </span>
+                    <span class="game-tech">{g.tech}</span>
+                    <span class="game-text">{g.text}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="more">
+            <a href={SITE.github}>{T.ui.allRepos} <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href={SITE.itch}>{T.ui.itch} <span class="arrow" aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+      </section>
+
+      <section class="block wrap" aria-labelledby="h-exp">
+        <div class="block-head">
+          <h2 id="h-exp">{T.ui.experience}</h2>
+        </div>
+        <div class="block-body">
+          <ol class="timeline">
+            {
+              T.jobs.map((j) => (
+                <li>
+                  <p class="dates">{j.dates}</p>
+                  <div>
+                    <h3>
+                      {j.role} <span class="org">· {j.org}</span>
+                    </h3>
+                    {j.place && <p class="place">{j.place}</p>}
+                    {j.text && <p>{j.text}</p>}
+                    {j.sub?.map((s) => (
+                      <div class="sub">
+                        <h4>
+                          {s.role} <span class="org">· {s.dates}</span>
+                        </h4>
+                        <p>{s.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="earlier">{T.earlier}</p>
+        </div>
+      </section>
+
+      <section class="block wrap" aria-labelledby="h-edu">
+        <div class="block-head">
+          <h2 id="h-edu">{T.ui.education}</h2>
+        </div>
+        <div class="block-body">
+          <ol class="timeline">
+            {
+              T.education.map((e) => (
+                <li>
+                  <p class="dates">{e.dates}</p>
+                  <div>
+                    <h3>{e.title}</h3>
+                    <p class="place">{e.org}</p>
+                    {e.text && <p>{e.text}</p>}
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <section class="block wrap" aria-labelledby="h-stack">
+        <div class="block-head">
+          <h2 id="h-stack">{T.ui.stack}</h2>
+        </div>
+        <div class="block-body">
+          <dl class="stack">
+            {
+              T.stack.map((s) => (
+                <div>
+                  <dt>{s.label}</dt>
+                  <dd>{s.items}</dd>
+                </div>
+              ))
+            }
+            <div>
+              <dt>{T.ui.languages}</dt>
+              <dd>{T.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(", ")}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="block wrap contact" aria-labelledby="h-contacto">
+        <div class="block-head">
+          <h2 id="h-contacto">{T.ui.contact}</h2>
+        </div>
+        <div class="block-body">
+          <p class="contact-lead">{T.ui.contactLead}</p>
+          <p><a class="big-mail" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+          <p class="more">
+            <a href={SITE.github}>GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href={SITE.linkedin}>LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href={pdfPath(lang)} download>{T.ui.pdf} <span class="arrow" aria-hidden="true">↓</span></a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <p>© {new Date().getFullYear()} Enric Guinovart</p>
+      <p>{T.ui.footer}</p>
+    </footer>
+  </body>
+</html>
